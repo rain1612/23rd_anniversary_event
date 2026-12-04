@@ -1,0 +1,773 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="shortcut icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <link rel="icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <title>이벤트 교환 상점 & 교환 보상</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 760px;
+            overflow-y: scroll;
+            -ms-overflow-style: none;
+            /* 인터넷 익스플로러 */
+            scrollbar-width: none;
+            /* 파이어폭스 */
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            /* 크롬, 사파리, 오페라, 엣지 */
+        }
+
+        /* 스크롤바 제거 */
+        h1,
+        h2,
+        p,
+        td,
+        tr,
+        th,
+        table {
+            margin: 0;
+            padding: 0
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a,
+        img {
+            image-rendering: pixelated;
+            border: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse
+        }
+
+        .event_popup {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 0 13px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .event_popup .header {
+            position: relative;
+            width: 700px;
+            height: 100px;
+            padding-left: 20px;
+        }
+
+        .event_popup .header h1 {
+            position: relative;
+            padding-top: 36px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.06em;
+        }
+
+        .event_popup .header h1>img {
+            margin-right: 10px;
+            margin-bottom: -10px;
+        }
+
+        .event_popup .item_more {
+            position: relative;
+            margin-bottom: 40px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+        }
+
+        .event_popup .item_more table {
+            width: 720px;
+            table-layout: fixed
+        }
+
+        .event_popup .item_more table th {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #6b6f83;
+            line-height: 18px;
+        }
+
+        .event_popup .item_more table td {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fff;
+        }
+
+        .event_popup .item_more table td.bg-y {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fdffe0;
+        }
+
+        .event_popup .item_more table th .title {
+            display: inline-block;
+            font-size: 16px;
+        }
+
+        .event_popup .item_more table th {
+            padding: 11px 0;
+            border: 1px solid #969ca6;
+            background: #6e7d9c;
+            font-size: 14px;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        .event_popup .item_more table th span {
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table td {
+            padding: 13px 10px 18px 10px;
+            border: 1px solid #d6d9df;
+            line-height: 15px;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table img {
+            padding-bottom: 2px;
+        }
+
+        .event_popup .item_more table br {
+            height: 2px;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name {
+            height: 27px;
+            line-height: 24px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name2 {
+            height: 32px;
+            line-height: 17px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name3 {
+            height: 27px;
+            line-height: 15px;
+            display: block;
+            margin: auto auto;
+            padding: 0px 0 13px 0;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #fffee4;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #e6ffe4;
+        }
+
+        .item_more_foot {
+            padding-top: 24px;
+            width: calc(100% - 30px);
+            border-top: 1px solid #000;
+            text-align: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .item_more h4 {
+            text-align: center;
+            color: red;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .item_more h4 span.point {
+            color: green;
+        }
+
+        .item_more h4 li {
+            padding-bottom: 5px;
+        }
+
+        #item_accessory1>.item_more table img {
+            height: auto;
+            width: 100%;
+            padding-bottom: 5px;
+            object-fit: contain;
+        }
+    </style>
+
+</head>
+
+<div class="event_popup" id="item_accessory1">
+    <div class="header">
+        <h1><img src="images/title_icon/dino.png"><span></span>디노 액스
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="1">
+                        <div class='title'>인게임 착용샷</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/img/dino.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/dino_ancient_axe.png"><span></span>디노 에이션트 액스
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="1">
+                        <div class='title'>인게임 착용샷</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/img/dino_ancient_axe.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/dino_legendary_axe.png"><span></span>디노 레전더리 액스
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="1">
+                        <div class='title'>인게임 착용샷</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/img/dino_legendary_axe.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/dark_dragon_egg.png"><span></span>다크 드래곤 에그
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+            <thead>
+                <tr>
+                </tr>
+            </thead>
+            <tbody style="border-top:solid 2px #d6d9df;">
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/img/dark_egg_dragon.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/deep_mermaid.png"><span></span>딥 머메이드
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                </tr>
+            </thead>
+            <tbody style="border-top:solid 2px #d6d9df;">
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/img/mermaid.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/light_stick.png"><span></span>23rd 기념 응원봉
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="1">
+                        <div class='title'>인게임 착용샷</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/img/light_stick_img.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<div class="event_popup" id="item_accessory2">
+    <div class="header">
+        <h1><img src="images/title_icon/succession_rank1.png"><span></span><img src="images/title_icon/succession_rank2.png"><span></span>1차/2차 계승 등급 지원 상자
+        </h1>
+    </div>
+
+<div class="item_more" style="border-top: solid 1px #d6d9df; width:600px; margin:0 auto;" >
+        <h3 style="font-weight: 500; color:#666; text-align:center;">사용 시 각 등급 달성에 필요한 증표 아이템을 획득할 수 있습니다.</h3>
+</div></div>
+<br>
+
+<div class="event_popup" id="item_accessory2">
+    <div class="header">
+        <h1>투지의 증표 선택 상자(하급 / 중급 / 상급 / 최상급)
+        </h1>
+    </div>
+
+<div class="item_more" style="border-top: solid 1px #d6d9df; width:600px; margin:0 auto;">
+        <h3 style="font-weight: 500; color:#666; text-align:center;">사용 시 각 등급 달성에 필요한 투지의 증표를 획득할 수 있습니다.</h3>
+</div></div>
+<br>
+
+<div class="event_popup" id="item_accessory2">
+    <div class="header">
+        <h1><img src="images/title_icon/23rd_option_card.png"><span></span>23rd 옵션 커스텀 카드
+        </h1>
+    </div>
+<div class="item_more"style="border-top: solid 1px #d6d9df; width:600px; margin:0 auto;">
+        <h3 style="font-weight: 500; color:#666; text-align:center;">사용 시 확률에 따라 옵션 커스텀 카드 효과가 부여됩니다. (최대 2등급)</h3>
+         <h4>
+            ※ 거래 및 분리가 가능합니다.
+        </h4></div>
+</div>
+<br>
+
+<div class="event_popup" id="item_accessory2">
+    <div class="header">
+        <h1><img src="images/title_icon/23rd_special_card.png"><span></span>23rd 스페셜 강화 카드
+        </h1>
+    </div>
+<div class="item_more" style="border-top: solid 1px #d6d9df; width:600px; margin:0 auto;">
+        <h3 style="font-weight: 500; color:#666; text-align:center;">사용 시 확률에 따라 강화 효과가 부여됩니다.</h3>
+         <h4>
+            ※ 거래 및 분리가 가능합니다.
+        </h4></div>
+</div>
+<br>
+
+<div class="event_popup" id="item_accessory2">
+    <div class="header">
+        <h1><img src="images/title_icon/store_acc_box.png"><span></span>상점 액세서리 상자
+        </h1>
+    </div>
+<div class="item_more" style="border-top: solid 1px #d6d9df; width:600px; margin:0 auto;">
+        <h3 style="font-weight: 500; color:#666; text-align:center;">사용 시 상점에 판매 중인 액세서리 533종 중 1종 선택하여 획득합니다.</h3>
+         </div>
+</div>
+<br>
+<div class="event_popup" id="item_accessory3">
+    <div class="header">
+        <h1><img src="images/title_icon/custom_options.png"><span></span>23rd 옵션 커스텀 선택 상자(2등급)
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/1.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(파멸 2등급)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/2.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(맹독 2등급)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/3.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(파워 2등급)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/4.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(테크닉 2등급)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/5.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(신속 2등급)</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/6.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(점프 2등급)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/optional_custom selection_box/7.png"><br><span class="item-name3">액세서리 옵션<br>커스텀 카드<br>(방어 2등급)</span></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>
+            <li> ※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</li>
+            <li> ※ 획득한 옵션 커스텀 카드는 거래 및 분리가 불가합니다.</li>
+        </h4>
+    </div>
+</div>
+
+<div class="event_popup" id="item_accessory4">
+    <div class="header">
+        <h1><img src="images/title_icon/epic_acc_box.png"><span></span>이벤트 EPIC 액세서리 상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/1.png"><br><span class="item-name">황혼의 날개</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/2.png"><br><span class="item-name">혹한비조</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/3.png"><br><span class="item-name2">뱀파이어<br>프린세스</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/4.png"><br><span class="item-name">뇌명비조</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/5.png"><br><span class="item-name">자유의 날개</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/6.png"><br><span class="item-name">혼돈의 날개</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/7.png"><br><span class="item-name">예티</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/8.png"><br><span class="item-name2">이그니스<br>타이런트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/9.png"><br><span class="item-name2">사파이어<br>블래스터</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/10.png"><br><span class="item-name2">레전드<br>드래곤 포스</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/11.png"><br><span class="item-name">파프닐</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/12.png"><br><span class="item-name">투신의 갑주</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/13.png"><br><span class="item-name2">얼어붙은<br>청룡의 꼬리</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/14.png"><br><span class="item-name">헬파이어 로드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/15.png"><br><span class="item-name">블리자드 휠</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/event_EPIC/16.png"><br><span class="item-name">폭풍비조</span></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.
+        </h4>
+    </div>
+</div>
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/15_reinforcement_support_supply_box.png"><span></span>+15 속성 공격강화 소재 상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/15_reinforcement_support_supply_box/1.png"><br><span class="item-name3">+15 베기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/15_reinforcement_support_supply_box/2.png"><br><span class="item-name3">+15 화염<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/15_reinforcement_support_supply_box/3.png"><br><span class="item-name3">+15 냉기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/15_reinforcement_support_supply_box/4.png"><br><span class="item-name3">+15 전기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/15_reinforcement_support_supply_box/5.png"><br><span class="item-name3">+15 빛<br>공격강화 소재<br>(이벤트)</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/15_reinforcement_support_supply_box/6.png"><br><span class="item-name3">+15 어둠<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                    <td class='' style='text-align: center'></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>
+            <li>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</li> 
+            <li>※ 획득한 강화 소재는 거래 및 분리가 불가합니다.</li>
+        </h4>
+    </div>
+</div>
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/23rd_reinforcement_support_box_1.png"><span></span>23rd 강화 지원 보급상자 I / II
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/25.png"><br><span class="item-name2">액세서리 옵션<br>커스텀 카드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/26.png"><br><span class="item-name2">속성 강화<br>방지 카드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/27.png"><br><span class="item-name2">23rd 스페셜<br>강화 카드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/28.png"><br><span class="item-name2">23rd 옵션<br>커스텀 카드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/1.png"><br><span class="item-name3">+11 베기<br>공격강화 소재<br>(이벤트)</span></td>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/2.png"><br><span class="item-name3">+11 화염<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/3.png"><br><span class="item-name3">+11 냉기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/4.png"><br><span class="item-name3">+11 전기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/5.png"><br><span class="item-name3">+11 빛<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/6.png"><br><span class="item-name3">+11 어둠<br>공격강화 소재<br>(이벤트)</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/7.png"><br><span class="item-name3">+11 베기<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/8.png"><br><span class="item-name3">+11 화염<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/9.png"><br><span class="item-name3">+11 냉기<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/10.png"><br><span class="item-name3">+11 전기<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/11.png"><br><span class="item-name3">+11 빛<br>내성강화 소재<br>(이벤트)</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11_option/12.png"><br><span class="item-name3">+11 어둠<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/1.png"><br><span class="item-name3">+10 베기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/2.png"><br><span class="item-name3">+10 화염<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/3.png"><br><span class="item-name3">+10 냉기<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/4.png"><br><span class="item-name3">+10 전기<br>공격강화 소재<br>(이벤트)</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/5.png"><br><span class="item-name3">+10 빛<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/6.png"><br><span class="item-name3">+10 어둠<br>공격강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/7.png"><br><span class="item-name3">+10 베기<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/8.png"><br><span class="item-name3">+10 화염<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/9.png"><br><span class="item-name3">+10 냉기<br>내성강화 소재<br>(이벤트)</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/10.png"><br><span class="item-name3">+10 전기<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/11.png"><br><span class="item-name3">+10 빛<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/12.png"><br><span class="item-name3">+10 어둠<br>내성강화 소재<br>(이벤트)</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/13.png"><br><span class="item-name2">최상급 베기<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/14.png"><br><span class="item-name2">최상급 화염<br>공격강화 소재</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/15.png"><br><span class="item-name2">최상급 냉기<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/16.png"><br><span class="item-name2">최상급 전기<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/17.png"><br><span class="item-name2">최상급 빛<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/18.png"><br><span class="item-name2">최상급 어둠<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/19.png"><br><span class="item-name2">최상급 베기<br>내성강화 소재</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/20.png"><br><span class="item-name2">최상급 화염<br>내성강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/21.png"><br><span class="item-name2">최상급 냉기<br>내성강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/22.png"><br><span class="item-name2">최상급 전기<br>내성강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/23.png"><br><span class="item-name2">최상급 빛<br>내성강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/reinforcement_support_supply_box/24.png"><br><span class="item-name2">최상급 어둠<br>내성강화 소재</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.
+        </h4>
+    </div>
+</div>
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/23rd_special_acc_box.png"><span></span>23rd 스페셜 액세서리 상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/1.png"><br><span class="item-name">나타의 뇌류</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/2.png"><br><span class="item-name">아자젤 머누버</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/3.png"><br><span class="item-name">빙룡의 건틀릿</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/4.png"><br><span class="item-name2">불타는<br>거인의 도끼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/5.png"><br><span class="item-name3">각성한<br>알라스토르<br>메이스</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/6.png"><br><span class="item-name2">벤데타<br>나이프 블루</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/7.png"><br><span class="item-name">쉐도우 블릿</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/8.png"><br><span class="item-name2">프로스트<br>헥사 비트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/9.png"><br><span class="item-name2">우로보로스<br>블리자드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/10.png"><br><span class="item-name">로튼 베지 파머</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/11.png"><br><span class="item-name">아이시클 피스트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/12.png"><br><span class="item-name">프로즌 제퍼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/13.png"><br><span class="item-name2">NEW<br>스페이스 볼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/14.png"><br><span class="item-name">황금 팔무법구</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/15.png"><br><span class="item-name2">개틀링<br>레그 DX</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/16.png"><br><span class="item-name">크림슨 기드라</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/17.png"><br><span class="item-name2">아크로니카<br>소드 - 리버스</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/18.png"><br><span class="item-name2">얼어붙은<br>로켓 해머</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/19.png"><br><span class="item-name">냉호맹선곤</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/20.png"><br><span class="item-name2">드래고뉴트<br>쉐도우</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/21.png"><br><span class="item-name">황룡대찰도</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/22.png"><br><span class="item-name">오닉스</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/23.png"><br><span class="item-name2">콜드 엄브렐라</span></td>
+                    <td></td>
+                    <td></td>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.
+        </h4>
+    </div>
+</div>
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/title_icon/23rd_acc_support_box.png"><span></span>23rd 액세서리 지원 보급상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/1.png"><br><span class="item-name">나타의 뇌류</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/2.png"><br><span class="item-name">아자젤 머누버</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/3.png"><br><span class="item-name">빙룡의 건틀릿</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/4.png"><br><span class="item-name2">불타는<br>거인의 도끼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/5.png"><br><span class="item-name3">각성한<br>알라스토르<br>메이스</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/6.png"><br><span class="item-name2">벤데타<br>나이프 블루</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/7.png"><br><span class="item-name">쉐도우 블릿</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/8.png"><br><span class="item-name2">프로스트<br>헥사 비트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/9.png"><br><span class="item-name2">우로보로스<br>블리자드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/10.png"><br><span class="item-name">로튼 베지 파머</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/11.png"><br><span class="item-name">아이시클 피스트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/12.png"><br><span class="item-name">프로즌 제퍼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/13.png"><br><span class="item-name2">NEW<br>스페이스 볼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/14.png"><br><span class="item-name">황금 팔무법구</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/15.png"><br><span class="item-name2">개틀링<br>레그 DX</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/16.png"><br><span class="item-name">크림슨 기드라</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/17.png"><br><span class="item-name2">아크로니카<br>소드 - 리버스</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/18.png"><br><span class="item-name2">얼어붙은<br>로켓 해머</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/19.png"><br><span class="item-name">냉호맹선곤</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/20.png"><br><span class="item-name2">드래고뉴트<br>쉐도우</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/21.png"><br><span class="item-name">황룡대찰도</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/22.png"><br><span class="item-name">오닉스</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/23.png"><br><span class="item-name2">콜드 엄브렐라</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/24.png"><br><span class="item-name2">최상급 베기<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/25.png"><br><span class="item-name2">최상급 화염<br>공격강화 소재</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/26.png"><br><span class="item-name2">최상급 냉기<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/27.png"><br><span class="item-name2">최상급 전기<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/28.png"><br><span class="item-name2">최상급 빛<br>공격강화 소재</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="./images/accessory_support_supply box_23rd/29.png"><br><span class="item-name2">최상급 어둠<br>공격강화 소재</span></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.
+        </h4>
+    </div>
+</div>
+
+    <div class="item_more_foot"><span class="button l_d strong"><a href="#clse" onclick="javascript:self.close();" style="width:178px"><img src="images/esc_bt.png" /></a></span>
+    </div>
+
+</div>
+
+</html>

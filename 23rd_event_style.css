@@ -1,0 +1,696 @@
+/* CSS Document */
+@import url('https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css');
+@import url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css);
+
+/* 모든 기기 공통 CSS */
+body {
+    min-width: 1200px;
+    caret-color: transparent;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden !important;
+}
+
+@media (max-width: 768px) {
+    body {
+        min-width: auto !important;
+    }
+}
+
+/*폰트*/
+.fs17 {
+    font-size: 17px !important;
+}
+
+.fs18 {
+    font-size: 18px !important;
+}
+
+.fs20 {
+    font-size: 20px !important;
+}
+
+.point {
+    color: white !important;
+}
+
+.fw700 {
+    font-weight: 700 !important;
+}
+
+.fcr {
+    color: red !important;
+}
+
+.fcb {
+    color: #000 !important;
+}
+
+.pandora_event_templet {
+    position: relative;
+    width: 100vw;
+    padding: 0;
+    overflow: hidden;
+}
+
+.pandora_event_templet a:hover,
+a:active,
+a:link {
+    text-decoration: none;
+}
+
+.pandora_event_templet * {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    font-size: inherit;
+    font-weight: 500;
+}
+
+.pandora_event_templet .icon {
+    display: inline-block;
+    width: 3.5rem;
+    height: 3.5rem;
+    image-rendering: pixelated;
+}
+
+.pandora_event_templet .section {
+    position: relative;
+    padding: 0;
+    width: 100vw;
+    background: #fff;
+}
+
+.pandora_event_templet section {
+    display: none;
+}
+
+/*header*/
+.header {
+    width: 100vw;
+    height: 6.25rem;
+    margin: 0 auto;
+}
+
+/*로고 위치*/
+.header>.logo {
+    width: 14.625rem;
+    height: 6rem;
+    position: absolute;
+    left: 2rem;
+    top: 3.4rem;
+    opacity: 0.5;
+    background: url(images/home_bt1.png) 50% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-indent: -1000em;
+    overflow: hidden;
+    display: block;
+}
+
+.header>.logo:hover {
+    opacity: 1;
+}
+
+/*마우스 스크롤*/
+.motion-a {
+    position: absolute;
+    top: 93%;
+    /* 상단 기준 50% (세로 중간) */
+    right: 50%;
+    /* 우측에서 20% 떨어진 위치 */
+    transform: translateY(-50%);
+    /* 세로 정렬 보정 */
+    width: 40px;
+    /* 또는 vw 단위로 */
+    z-index: 10;
+}
+
+/* 화면이 좁아질 때 (예: 480px 이하) */
+@media (max-width: 480px) {
+    .motion-a {
+        bottom: 100vh;
+        /* 모바일에서는 좀 더 위로 */
+        width: 12vw;
+        /* 화면 대비 비율 키우기 */
+        max-width: 30px;
+    }
+}
+
+.motion-a .chevron {
+    position: absolute;
+    width: 1.75rem;
+    height: 0.5rem;
+    opacity: 0;
+    transform: scale3d(0.5, 0.5, 0.5);
+    animation: move 3s ease-out infinite;
+}
+
+.motion-a .chevron:first-child {
+    animation: move 3s ease-out 1s infinite;
+}
+
+.motion-a .chevron:nth-child(2) {
+    animation: move 3s ease-out 2s infinite;
+    c
+}
+
+.motion-a .chevron:before,
+.motion-a .chevron:after {
+    content: ' ';
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 51%;
+    background: #fff;
+}
+
+.motion-a .chevron:before {
+    left: 0;
+    transform: skew(0deg, 30deg);
+}
+
+.motion-a .chevron:after {
+    right: 0;
+    width: 50%;
+    transform: skew(0deg, -30deg);
+}
+
+@keyframes move {
+    25% {
+        opacity: 1;
+    }
+
+    33% {
+        opacity: 1;
+        transform: translateY(30px);
+    }
+
+    67% {
+        opacity: 1;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
+    }
+}
+
+.motion-a .text {
+    display: block;
+    margin-top: 75px;
+    margin-left: -30px;
+    font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-size: 12px;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: .25;
+    animation: pulse 2s linear alternate infinite;
+}
+
+@keyframes pulse {
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* 상단 비주얼 */
+.event_main_top_banner {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: calc(138.9rem - 11.25rem);
+    background-color: #000;
+}
+
+.event_main_top_banner article {
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 160rem;
+    height: calc(111rem - 11.25rem);
+    background: url('./images/banner_top.png') no-repeat 50% 0;
+    background-size: cover;
+}
+
+.event_main_top_banner article p {
+    font-size: 0;
+    text-indent: -9999px;
+}
+
+.event_main_top_banner article a {
+    display: block;
+    position: absolute;
+    right: 2rem;
+    bottom: 27.5rem;
+    width: 16rem;
+    height: 16rem;
+    z-index: 100;
+    cursor: pointer;
+    font-size: 0
+}
+
+
+/*오른쪽 메뉴*/
+.header> .e-quick_top {
+    position: absolute;
+    top: 3rem;
+    right: -5rem;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.header>.e-quick_top .today {
+    position: relative;
+    float: left;
+    width: 13rem;
+    height: 4.5rem;
+    margin-top: 2rm;
+    margin-right: 0.5rem;
+}
+
+
+
+
+.header>.e-quick_top .today input {
+    position: absolute;
+    left: -9999px;
+}
+
+.header>.e-quick_top .today label {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background-position-x: 0;
+    background-position-y: 0;
+}
+
+.header>.e-quick_top .e-btn2, .header>.e-quick_top .today label {
+    display: block;
+    background-image: url(./images/bg_quick.png);
+    background-repeat: no-repeat;
+}
+
+.header>.e-quick_top .today input:checked+label {
+    background-position-y: -104px;
+}
+
+
+.header>.e-quick_top .btn-home_top:hover {
+  background-position-x: -226px;
+  background-position-y: -104px;
+}
+
+
+/* 기본 상태: 크기 지정 + 텍스트 숨김 + 스프라이트 좌표 */
+.header>.e-quick_top .btn-home_top {
+  width: 14.125rem;   /* 스프라이트 폭에 맞게 조절 */
+  height: 4.5rem;     /* 스프라이트 높이에 맞게 조절 */
+  text-indent: -9999px;
+  overflow: hidden;
+  white-space: nowrap;
+  background-position: -226px 0; /* 스프라이트의 기본 프레임 좌표 */
+  display: block; /* 이미 .e-btn2에서 block이지만 안전하게 */
+}
+
+/* 전체 탭 */
+.tab_content_box {
+    height: auto !important;
+    /* 또는 min-height 제거 */
+}
+
+.tabwrap_top {
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 27.85rem;
+    background: url(./images/main_menu.png) no-repeat 50%;
+    bottom: 0;
+}
+
+.tabwrap_top .tab_first_menu {
+    display: flex;
+    width: 75.5rem;
+    height: auto;
+    margin: 0 auto;
+    vertical-align: middle
+}
+
+.tabwrap_top .tab_first_menu a {
+    width: calc(100%/5.3);
+    padding: 0 2rem;
+    display: flex;
+    margin: 5rem auto 0 auto;
+    justify-content: center;
+    align-items: center;
+    height: 16rem;
+    line-height: 1.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-indent: -9999em;
+}
+.tabwrap_top .tab_first_menu a:nth-child(1){
+    background: url(./images/main_menu_tab_button.png) -13px 3px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a.active:nth-child(1) ,
+.tabwrap_top .tab_first_menu a:hover:nth-child(1) {
+    background: url(./images/main_menu_tab_button.png) -13px -269px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a:nth-child(2){
+    background: url(./images/main_menu_tab_button.png) -255px 3px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a.active:nth-child(2),
+.tabwrap_top .tab_first_menu a:hover:nth-child(2) {
+    background: url(./images/main_menu_tab_button.png) -255px -269px no-repeat;
+}
+.tabwrap_top .tab_first_menu a:nth-child(3){
+    background: url(./images/main_menu_tab_button.png) -497px 3px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a.active:nth-child(3),
+.tabwrap_top .tab_first_menu a:hover:nth-child(3) {
+    background: url(./images/main_menu_tab_button.png) -497px -269px no-repeat;
+}
+.tabwrap_top .tab_first_menu a:nth-child(4){
+    background: url(./images/main_menu_tab_button.png) -739px 3px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a.active:nth-child(4),
+.tabwrap_top .tab_first_menu a:hover:nth-child(4) {
+    background: url(./images/main_menu_tab_button.png) -739px -269px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a:nth-child(5){
+    background: url(./images/main_menu_tab_button.png) -981px 3px no-repeat;
+}
+
+.tabwrap_top .tab_first_menu a.active:nth-child(5),
+.tabwrap_top .tab_first_menu a:hover:nth-child(5) {
+    background: url(./images/main_menu_tab_button.png) -981px -269px no-repeat;
+}
+/*액세서리 탭*/
+
+.pandora_event_templet .left {
+    text-align: left;
+}
+
+.pandora_event_templet section.royal-medal-event .royal-medal-accessory .efter-bg {
+    background: url(./images/efter_bg.png) 50% repeat;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    overflow: hidden;
+    opacity: 0.5;
+}
+
+.pandora_event_templet section.ticket {
+    display: block;
+    background-color: #fff;
+    width: 100vw;
+    /* margin-bottom: 250px;*/
+}
+
+.pandora_event_templet section.ticket .title {
+    margin: 7.5rem auto 3rem auto;
+    z-index: 5;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 11;
+    position: relative;
+}
+
+.ticket .title h1 {
+    font-size: 3rem;
+    font-family: '';
+    line-height: 3.75rem;
+    letter-spacing: -2px;
+}
+
+/* s1 */
+.pandora_event_templet section.tab1 {
+    display: block;
+    background: url(./images/page01_bg.png) no-repeat 50%;
+    background-size: auto;
+    position: relative;
+    top: 0;
+}
+
+.tab1 {
+    width: 100vw;
+    height: 166.063rem;
+    overflow: hidden;
+}
+
+.tab1 .popup_button {
+    top: 131rem;
+    width: 100vw;
+    position: relative;
+}
+
+.tab1 button.more_about_rewards {
+    background: url(./images/more_about_rewards_button.png) no-repeat 50%;
+    background-size: cover;
+    width: 51.313rem;
+    height: 18.5rem;
+    cursor: pointer;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-indent: -9999em;
+}
+
+.pandora_event_templet section.tab2 {
+    display: block;
+    background: url(./images/page02_bg.png) no-repeat 50%;
+    background-size: auto;
+    position: relative;
+    top: 0;
+}
+
+.tab2 {
+    width: 100vw;
+    height: 359.75rem;
+    overflow: hidden;
+}
+
+.tab2 .popup_button {
+    top: 329rem;
+    width: 100vw;
+    position: relative;
+}
+
+.tab2 button.more_about_rewards {
+    background: url(./images/more_about_rewards_button.png) no-repeat 50%;
+    background-size: cover;
+    width: 51.313rem;
+    height: 18.5rem;
+    cursor: pointer;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-indent: -9999em;
+}
+
+.pandora_event_templet section.tab3 {
+    display: block;
+    background: url(./images/page03_bg.png) no-repeat 50%;
+    background-size: auto;
+    position: relative;
+    top: 0;
+}
+
+.tab3 {
+    width: 100vw;
+    height: 253.75rem;
+    overflow: hidden;
+}
+
+.tab3 .popup_button {
+    top: 222.5rem;
+    width: 100vw;
+    position: relative;
+}
+
+.tab3 button.more_about_rewards {
+    background: url(./images/more_about_rewards_button.png) no-repeat 50%;
+    background-size: cover;
+    width: 51.313rem;
+    height: 18.5rem;
+    cursor: pointer;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-indent: -9999em;
+}
+
+
+.pandora_event_templet section.tab4 {
+    display: block;
+    background: url(./images/page04_bg.png) no-repeat 50%;
+    background-size: auto;
+    position: relative;
+    top: 0;
+}
+
+.tab4 {
+    width: 100vw;
+    height: 253.813rem;
+    overflow: hidden;
+}
+
+.tab4 .popup_button {
+    top: 222.5rem;
+    width: 100vw;
+    position: relative;
+}
+
+.tab4 button.more_about_rewards {
+    background: url(./images/more_about_rewards_button.png) no-repeat 50%;
+    background-size: cover;
+    width: 51.313rem;
+    height: 18.5rem;
+    cursor: pointer;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-indent: -9999em;
+}
+
+.pandora_event_templet section.tab5 {
+    display: block;
+    background: url(./images/page05_bg.png) no-repeat 50%;
+    background-size: auto;
+    position: relative;
+    top: 0;
+}
+
+.tab5 {
+    width: 100vw;
+    height: 316.438rem;
+    overflow: hidden;
+}
+
+.tab5 .popup_button {
+    top: 223.5rem;
+    width: 100vw;
+    position: relative;
+}
+
+.tab5 .platform_button {
+    margin: 0 auto;
+    position: absolute;
+    overflow: hidden;
+    width: 68rem;
+    left: 50%;
+    transform: translateX(-50%);
+    height: auto;
+}
+
+
+.tab5 li {
+    width: 50%;
+    height: 23.8rem;
+    float: left;
+    position: relative;
+}
+
+.tab5 li a {
+    width: 100%;
+    height: 23.8rem;
+    text-indent: -9999em;
+    position: relative;
+    display: block;
+}
+
+.tab5 li a.naver {
+    float: left;
+    padding: 0 3rem 0 1rem ;
+    background: url(./images/btn_three_website.png) no-repeat 35px -435px;
+}
+
+.tab5 li a.stove {
+    float: right;
+    padding: 0 1rem 0 3rem;
+    background: url(./images/btn_three_website.png) no-repeat -520px -435px;
+}
+
+.tab5 a.juneinter {
+    width: 30rem;
+    height: 23.8rem;
+    text-indent: -9999em;
+    display: block;
+    position: relative;
+    margin: 0 auto 0.1rem auto;
+    background: url(./images/btn_three_website.png) no-repeat  -293px -15px;
+}
+
+/* 주의사항 */
+.notice {
+    position: relative;
+    width: 100vw;
+    background: url(./images/footer.png) no-repeat 50%;
+    height: 37rem;
+}
+
+/* Footer */
+.pkg_footer {
+    position: relative;
+    width: 100vw;
+    height: 4rem;
+    background-color: #000;
+}
+
+.pkg_footer .copy {
+    position: relative;
+    padding-top: 1.25rem;
+    margin: 0 auto;
+    width: 90vw;
+    text-align: center;
+}
+
+.pkg_footer .copy p {
+    display: block;
+    text-align: center;
+    opacity: 0.5;
+    font: 1rem "doutum";
+    color: #fff;
+}
+
+/* ——— 퀵메뉴 “Top” 버튼 ——— */
+.top-button {
+    position: fixed;
+    bottom: 6.25rem;
+    right: 2.5rem;
+    width: 3.75rem;
+    height: 3.75rem;
+    background: #000;
+    color: #e1e1e1;
+    border: none;
+    border-radius: 50%;
+    font-size: 1rem;
+    line-height: 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    visibility: hidden;
+}
+
+/* 보일 때 */
+.top-button.visible {
+    visibility: visible;
+    z-index: 100;
+}
